@@ -1,0 +1,44 @@
+# Services du produit CyberSentinel AI (machine hôte)
+# Budget mémoire visé : ~3 Go au total, pour laisser la place aux VMs de test plus tard.
+
+services:
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.15.0
+    container_name: cs-elasticsearch
+    environment:
+      - discovery.type=single-node
+      - xpack.security.enabled=false   # développement local uniquement
+      - ES_JAVA_OPTS=-Xms1g -Xmx1g
+    ports:
+      - "127.0.0.1:9200:9200"
+    volumes:
+      - es-data:/usr/share/elasticsearch/data
+    healthcheck:
+      test: ["CMD-SHELL", "curl -s http://localhost:9200/_cluster/health | grep -qE '\"status\":\"(green|yellow)\"'"]
+      interval: 10s
+      retries: 20
+
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: cs-postgres
+    environment:
+      - POSTGRES_USER=cybersentinel
+      - POSTGRES_PASSWORD=cybersentinel
+      - POSTGRES_DB=cybersentinel
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - pg-data:/var/lib/postgresql/data
+
+  ollama:
+    image: ollama/ollama:latest
+    container_name: cs-ollama
+    ports:
+      - "127.0.0.1:11434:11434"
+    volumes:
+      - ollama-data:/root/.ollama
+
+volumes:
+  es-data:
+  pg-data:
+  ollama-data:

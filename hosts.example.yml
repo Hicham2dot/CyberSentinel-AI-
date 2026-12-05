@@ -1,0 +1,10 @@
+# Machines surveillées par CyberSentinel. Copier en hosts.yml.
+# En développement, le host agent tourne en local en mode simulation.
+# Le jour du test sur VMs, il suffit de remplacer l'URL par celle de la VM : le code ne change pas.
+hosts:
+  - name: victim-linux
+    ip: 192.168.56.10
+    responder_url: http://127.0.0.1:8700      # puis http://192.168.56.10:8700 avec les VMs
+    mode: simulation                           # puis : real
+    log_sources:
+      - auth

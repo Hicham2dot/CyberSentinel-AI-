@@ -1,0 +1,32 @@
+Dec  7 14:02:11 victim-linux sshd[2231]: Failed password for invalid user admin from 192.168.56.20 port 51022 ssh2
+Dec  7 14:02:13 victim-linux sshd[2233]: Failed password for root from 192.168.56.20 port 51024 ssh2
+Dec  7 14:02:15 victim-linux sshd[2235]: Failed password for invalid user test from 192.168.56.20 port 51026 ssh2
+Dec  7 14:02:17 victim-linux sshd[2237]: Failed password for labuser from 192.168.56.20 port 51028 ssh2
+Dec  7 14:02:19 victim-linux sshd[2239]: Failed password for invalid user oracle from 192.168.56.20 port 51030 ssh2
+Dec  7 14:02:20 victim-linux sshd[2241]: Failed password for invalid user ubuntu from 192.168.56.20 port 51032 ssh2
+Dec  7 14:02:22 victim-linux sshd[2243]: Failed password for invalid user admin from 192.168.56.20 port 51034 ssh2
+Dec  7 14:02:24 victim-linux sshd[2245]: Failed password for root from 192.168.56.20 port 51036 ssh2
+Dec  7 14:02:26 victim-linux sshd[2247]: Failed password for invalid user test from 192.168.56.20 port 51038 ssh2
+Dec  7 14:02:28 victim-linux sshd[2249]: Failed password for labuser from 192.168.56.20 port 51040 ssh2
+Dec  7 14:02:30 victim-linux sshd[2251]: Failed password for invalid user oracle from 192.168.56.20 port 51042 ssh2
+Dec  7 14:02:32 victim-linux sshd[2253]: Failed password for invalid user ubuntu from 192.168.56.20 port 51044 ssh2
+Dec  7 14:02:34 victim-linux sshd[2255]: Failed password for invalid user admin from 192.168.56.20 port 51046 ssh2
+Dec  7 14:02:36 victim-linux sshd[2257]: Failed password for root from 192.168.56.20 port 51048 ssh2
+Dec  7 14:02:38 victim-linux sshd[2259]: Failed password for invalid user test from 192.168.56.20 port 51050 ssh2
+Dec  7 14:02:39 victim-linux sshd[2261]: Failed password for labuser from 192.168.56.20 port 51052 ssh2
+Dec  7 14:02:41 victim-linux sshd[2263]: Failed password for invalid user oracle from 192.168.56.20 port 51054 ssh2
+Dec  7 14:02:43 victim-linux sshd[2265]: Failed password for invalid user ubuntu from 192.168.56.20 port 51056 ssh2
+Dec  7 14:02:45 victim-linux sshd[2267]: Failed password for invalid user admin from 192.168.56.20 port 51058 ssh2
+Dec  7 14:02:47 victim-linux sshd[2269]: Failed password for root from 192.168.56.20 port 51060 ssh2
+Dec  7 14:02:49 victim-linux sshd[2271]: Failed password for invalid user test from 192.168.56.20 port 51062 ssh2
+Dec  7 14:02:51 victim-linux sshd[2273]: Failed password for labuser from 192.168.56.20 port 51064 ssh2
+Dec  7 14:02:53 victim-linux sshd[2275]: Failed password for invalid user oracle from 192.168.56.20 port 51066 ssh2
+Dec  7 14:02:55 victim-linux sshd[2277]: Failed password for invalid user ubuntu from 192.168.56.20 port 51068 ssh2
+Dec  7 14:02:56 victim-linux sshd[2279]: Failed password for invalid user admin from 192.168.56.20 port 51070 ssh2
+Dec  7 14:02:58 victim-linux sshd[2281]: Failed password for root from 192.168.56.20 port 51072 ssh2
+Dec  7 14:03:00 victim-linux sshd[2283]: Failed password for invalid user test from 192.168.56.20 port 51074 ssh2
+Dec  7 14:03:02 victim-linux sshd[2285]: Failed password for labuser from 192.168.56.20 port 51076 ssh2
+Dec  7 14:03:04 victim-linux sshd[2287]: Failed password for invalid user oracle from 192.168.56.20 port 51078 ssh2
+Dec  7 14:03:06 victim-linux sshd[2289]: Failed password for invalid user ubuntu from 192.168.56.20 port 51080 ssh2
+Dec  7 14:03:11 victim-linux sshd[2327]: Accepted password for labuser from 192.168.56.20 port 51200 ssh2
+Dec  7 14:03:11 victim-linux sshd[2327]: pam_unix(sshd:session): session opened for user labuser(uid=1001) by labuser(uid=0)

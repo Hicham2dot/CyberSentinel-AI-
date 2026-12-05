@@ -1,0 +1,22 @@
+[project]
+name = "cybersentinel-ai"
+version = "0.1.0"
+description = "Plateforme multi-agents de détection et de réponse aux incidents (SOC assisté)"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "elasticsearch>=8,<9",   # doit correspondre à la version majeure du serveur
+    "python-dotenv>=1.0",
+    "pyyaml>=6.0",
+    "pydantic>=2.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[tool.setuptools.packages.find]
+include = ["product*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
