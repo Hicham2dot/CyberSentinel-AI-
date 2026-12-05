@@ -1,0 +1,13 @@
+# Secrets : ne jamais commiter
+.env
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+
+# Rapports générés (on garde le dossier grâce à .gitkeep)
+reports/*
+!reports/.gitkeep

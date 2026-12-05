@@ -6,14 +6,14 @@ Plateforme multi-agents (SOC assisté) : détecte, analyse et répond aux incide
 
 ## État actuel
 
-- Étape en cours : **J1 — socle de la plateforme** (mettre à jour cette ligne à chaque étape)
+- Étape en cours : **J2 — détection (schemas, logs, detection)** (mettre à jour cette ligne à chaque étape)
 - MVP : brute force SSH détecté → expliqué avec le RAG → bloqué après validation humaine
 - Méthode : plateforme développée sur des **logs d'exemple** + host agent en **mode simulation**. Les VMs (Vagrant) ne viennent qu'à la fin (J8–J9) pour le test réel.
 
 | Étape | Contenu | Statut |
 | --- | --- | --- |
 | J1 | docker-compose, logs d'exemple, parser, chargement Elasticsearch | fait |
-| J2 | `schemas.py`, `tools/logs.py`, `agents/detection.py` | à faire |
+| J2 | `schemas.py`, `tools/logs.py`, `agents/detection.py` | en cours |
 | J3 | RAG : ingestion ATT&CK + playbook, `retriever.py` | à faire |
 | J4 | `llm.py`, `agents/investigation.py` | à faire |
 | J5 | graphe LangGraph, `interrupt`, `main.py` | à faire |

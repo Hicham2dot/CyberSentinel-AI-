@@ -12,18 +12,19 @@ Usage :
 from __future__ import annotations
 
 import argparse
-import os
+
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
-from dotenv import load_dotenv
+
 from elasticsearch import Elasticsearch, helpers
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from product.tools.log_parser import parse_line  # noqa: E402
 
-INDEX = "cybersentinel-auth"
+from product import config  # noqa: E402
+INDEX = config.AUTH_INDEX
 
 
 def shift_to_now(events: list[dict]) -> list[dict]:
@@ -44,8 +45,7 @@ def main() -> None:
     parser.add_argument("--reset", action="store_true", help="vide l'index avant le chargement")
     args = parser.parse_args()
 
-    load_dotenv()
-    es = Elasticsearch(os.getenv("ELASTIC_URL", "http://localhost:9200"))
+    es = Elasticsearch(config.ELASTIC_URL)
 
     if args.reset and es.indices.exists(index=INDEX):
         es.indices.delete(index=INDEX)

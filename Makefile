@@ -1,7 +1,7 @@
 # Raccourcis CyberSentinel AI
 PY := .venv/bin/python
 
-.PHONY: help install up down status seed seed-normal seed-success test clean
+.PHONY: help install up down status seed seed-normal seed-success detect test clean
 
 help:
 	@echo "make install       Crée l'environnement Python et installe les dépendances"
@@ -36,6 +36,9 @@ seed-normal:
 
 seed-success:
 	$(PY) scripts/seed_logs.py samples/logs/auth_bruteforce_success.log --reset
+
+detect:
+	$(PY) -m product.agents.detection
 
 test:
 	$(PY) -m pytest -q
