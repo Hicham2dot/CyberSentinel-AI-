@@ -46,7 +46,6 @@ def main() -> None:
     args = parser.parse_args()
 
     es = Elasticsearch(config.ELASTIC_URL)
-
     if args.reset and es.indices.exists(index=INDEX):
         es.indices.delete(index=INDEX)
     if not es.indices.exists(index=INDEX):
