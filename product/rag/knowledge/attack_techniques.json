@@ -1,0 +1,42 @@
+[
+  {
+    "id": "T1110",
+    "name": "Brute Force",
+    "tactic": "Credential Access",
+    "description": "Adversaries try many passwords against one or more accounts to gain access when the password is unknown. Against SSH this shows up as a large number of failed authentication attempts from the same source IP address in a short time.",
+    "detection": "Count failed SSH logins per source IP over a sliding time window. Many failures from one IP, often against several usernames including invalid ones, indicate brute force.",
+    "mitigation": "Block the source IP, enforce account lockout or rate limiting, disable password authentication in favor of SSH keys, and use multi-factor authentication."
+  },
+  {
+    "id": "T1110.001",
+    "name": "Brute Force: Password Guessing",
+    "tactic": "Credential Access",
+    "description": "The adversary tries a list of common passwords against a small number of accounts, typically root, admin or other default usernames.",
+    "detection": "Repeated failed logins for the same few usernames from one source IP, with usernames such as root, admin, test or ubuntu.",
+    "mitigation": "Forbid direct root login over SSH (PermitRootLogin no), enforce strong password policies and block the attacking IP."
+  },
+  {
+    "id": "T1110.003",
+    "name": "Brute Force: Password Spraying",
+    "tactic": "Credential Access",
+    "description": "The adversary tries one or a few common passwords against many different accounts to avoid locking out any single account.",
+    "detection": "Failed logins spread across many distinct usernames from the same source IP, with few attempts per username.",
+    "mitigation": "Monitor failures across accounts rather than per account only, block the source IP and require multi-factor authentication."
+  },
+  {
+    "id": "T1078",
+    "name": "Valid Accounts",
+    "tactic": "Initial Access, Persistence, Privilege Escalation, Defense Evasion",
+    "description": "The adversary uses the credentials of an existing account to log in. A successful login from an IP that just produced many failures suggests the brute force succeeded and the account is compromised.",
+    "detection": "A successful authentication from a source IP shortly after many failed attempts from the same IP. Treat it as a critical incident.",
+    "mitigation": "Reset the password of the affected account, kill its active sessions, review what was done during the session and block the source IP."
+  },
+  {
+    "id": "T1021.004",
+    "name": "Remote Services: SSH",
+    "tactic": "Lateral Movement",
+    "description": "Once an account is compromised, the adversary can use SSH to log in to the host and to move to other machines of the network with the same credentials.",
+    "detection": "SSH sessions from unusual source IPs, or new outbound SSH connections from a host that was just compromised.",
+    "mitigation": "Restrict SSH access to known administration networks, use key-based authentication and segment the network."
+  }
+]

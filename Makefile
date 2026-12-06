@@ -1,7 +1,8 @@
 # Raccourcis CyberSentinel AI
 PY := .venv/bin/python
 
-.PHONY: help install up down status seed seed-normal seed-success detect test clean
+.PHONY: help install up down status seed seed-normal seed-success detect test clean ingest retrieve
+
 
 help:
 	@echo "make install       Crée l'environnement Python et installe les dépendances"
@@ -40,6 +41,12 @@ seed-success:
 detect:
 	$(PY) -m product.agents.detection
 
+ingest:
+	$(PY) -m product.rag.ingest
+
+retrieve:
+	$(PY) -m product.rag.retriever
+	
 test:
 	$(PY) -m pytest -q
 

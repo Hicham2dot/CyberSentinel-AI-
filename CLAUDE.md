@@ -6,15 +6,15 @@ Plateforme multi-agents (SOC assisté) : détecte, analyse et répond aux incide
 
 ## État actuel
 
-- Étape en cours : **J2 — détection (schemas, logs, detection)** (mettre à jour cette ligne à chaque étape)
+- Étape en cours : **J4 — LLM et agent d'investigation** (mettre à jour cette ligne à chaque étape)
 - MVP : brute force SSH détecté → expliqué avec le RAG → bloqué après validation humaine
 - Méthode : plateforme développée sur des **logs d'exemple** + host agent en **mode simulation**. Les VMs (Vagrant) ne viennent qu'à la fin (J8–J9) pour le test réel.
 
 | Étape | Contenu | Statut |
 | --- | --- | --- |
 | J1 | docker-compose, logs d'exemple, parser, chargement Elasticsearch | fait |
-| J2 | `schemas.py`, `tools/logs.py`, `agents/detection.py` | en cours |
-| J3 | RAG : ingestion ATT&CK + playbook, `retriever.py` | à faire |
+| J2 | `schemas.py`, `tools/logs.py`, `agents/detection.py` | fait |
+| J3 | RAG : ingestion ATT&CK + playbook, `retriever.py` | fait |
 | J4 | `llm.py`, `agents/investigation.py` | à faire |
 | J5 | graphe LangGraph, `interrupt`, `main.py` | à faire |
 | J6 | host agent en mode simulation, signature HMAC | à faire |
@@ -57,6 +57,9 @@ make status        # santé des services
 make seed          # charge samples/logs/auth_bruteforce.log (index vidé avant)
 make seed-normal   # trafic normal (ne doit produire aucune alerte)
 make seed-success  # brute force suivi d'un login réussi (gravité critique)
+make detect        # agent de détection : affiche les alertes
+make ingest        # remplit la base de connaissances RAG (pgvector)
+make retrieve      # recherche de démonstration dans le RAG
 make test          # pytest
 ```
 

@@ -13,3 +13,9 @@ AUTH_INDEX = os.getenv("AUTH_INDEX","cybersentinel-auth")
 BRUTEFORCE_THRESHOLD = int(os.getenv("BRUTEFORCE_THRESHOLD",5))
 BRUTEFORCE_WINDOW_MINUTES = int(os.getenv("BRUTEFORCE_WINDOW_MINUTES",5))
 
+# RAG : embeddings (Ollama) et base vectorielle (PostgreSQL + pgvector)
+OLLAMA_URL = os.getenv("OLLAMA_URL", "http://localhost:11434")
+EMBED_MODEL = os.getenv("EMBED_MODEL", "nomic-embed-text")
+POSTGRES_URL = os.getenv("POSTGRES_URL")
+# Nombre de morceaux renvoyés par une recherche
+RAG_TOP_K = int(os.getenv("RAG_TOP_K", "3"))
