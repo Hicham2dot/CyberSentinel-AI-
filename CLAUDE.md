@@ -6,7 +6,7 @@ Plateforme multi-agents (SOC assisté) : détecte, analyse et répond aux incide
 
 ## État actuel
 
-- Étape en cours : **J5 — graphe LangGraph et validation humaine** (mettre à jour cette ligne à chaque étape)
+- Étape en cours : **J6 — host agent en mode simulation, signature HMAC** (mettre à jour cette ligne à chaque étape)
 - MVP : brute force SSH détecté → expliqué avec le RAG → bloqué après validation humaine
 - Méthode : plateforme développée sur des **logs d'exemple** + host agent en **mode simulation**. Les VMs (Vagrant) ne viennent qu'à la fin (J8–J9) pour le test réel.
 
@@ -16,7 +16,7 @@ Plateforme multi-agents (SOC assisté) : détecte, analyse et répond aux incide
 | J2 | `schemas.py`, `tools/logs.py`, `agents/detection.py` | fait |
 | J3 | RAG : ingestion ATT&CK + playbook, `retriever.py` | fait |
 | J4 | `llm.py`, `agents/investigation.py` | fait |
-| J5 | graphe LangGraph, `interrupt`, `main.py` | à faire |
+| J5 | graphe LangGraph, `interrupt`, `main.py` | fait |
 | J6 | host agent en mode simulation, signature HMAC | à faire |
 | J7 | `agents/response.py`, rapport, `make demo` | à faire |
 | J8–J9 | labo VMs, Filebeat, host agent réel, test de bout en bout | à faire |
@@ -61,6 +61,7 @@ make detect        # agent de détection : affiche les alertes
 make ingest        # remplit la base de connaissances RAG (pgvector)
 make retrieve      # recherche de démonstration dans le RAG
 make investigate   # détection + analyse LLM de chaque alerte (1 à 3 min)
+make run           # traite chaque alerte et demande la validation humaine
 make test          # pytest
 ```
 

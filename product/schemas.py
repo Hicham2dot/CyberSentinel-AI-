@@ -44,3 +44,12 @@ class Analysis(LLMAnalysis):
     compromise_likely: bool
     # True si la technique choisie par le LLM fait partie des passages du RAG
     technique_verified: bool
+
+
+class ProposedAction(BaseModel):
+    """Action proposée à l'analyste. Elle n'est jamais exécutée sans son accord."""
+
+    action: Literal["block_ip"] = "block_ip"
+    ip: str
+    host_name: str
+    reason: str

@@ -1,7 +1,7 @@
 # Raccourcis CyberSentinel AI
 PY := .venv/bin/python
 
-.PHONY: help install up down status seed seed-normal seed-success detect test clean ingest retrieve investigate
+.PHONY: help install up down status seed seed-normal seed-success detect test clean ingest retrieve investigate run
 
 
 help:
@@ -49,6 +49,9 @@ retrieve:
 
 investigate:
 	$(PY) -m product.agents.investigation
+
+run:
+	$(PY) -m product.main
 
 test:
 	$(PY) -m pytest -q
