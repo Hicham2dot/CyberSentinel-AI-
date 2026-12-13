@@ -21,3 +21,26 @@ class Alert(BaseModel):
     last_seen:datetime
     severity:Literal["high","critical"]
     
+
+class LLMAnalysis(BaseModel):
+    """Ce que le LLM doit remplir (sortie structurée)."""
+
+    # Résumé en 2-3 phrases, compréhensible par un analyste
+    summary: str
+    # Technique MITRE ATT&CK principale, par exemple "T1110"
+    attack_technique_id: str
+    attack_technique_name: str
+    # Faits tirés de l'alerte qui justifient l'analyse
+    evidence: list[str]
+    # Actions proposées à l'analyste (elles ne sont PAS exécutées ici)
+    recommended_actions: list[str]
+    confidence: Literal["low", "medium", "high"]
+
+
+class Analysis(LLMAnalysis):
+    """Analyse finale : la réponse du LLM + des champs calculés par notre code."""
+
+    # Recopié depuis l'alerte (règle de détection), jamais décidé par le LLM
+    compromise_likely: bool
+    # True si la technique choisie par le LLM fait partie des passages du RAG
+    technique_verified: bool

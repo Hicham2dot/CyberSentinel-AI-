@@ -6,7 +6,7 @@ Plateforme multi-agents (SOC assisté) : détecte, analyse et répond aux incide
 
 ## État actuel
 
-- Étape en cours : **J4 — LLM et agent d'investigation** (mettre à jour cette ligne à chaque étape)
+- Étape en cours : **J5 — graphe LangGraph et validation humaine** (mettre à jour cette ligne à chaque étape)
 - MVP : brute force SSH détecté → expliqué avec le RAG → bloqué après validation humaine
 - Méthode : plateforme développée sur des **logs d'exemple** + host agent en **mode simulation**. Les VMs (Vagrant) ne viennent qu'à la fin (J8–J9) pour le test réel.
 
@@ -15,7 +15,7 @@ Plateforme multi-agents (SOC assisté) : détecte, analyse et répond aux incide
 | J1 | docker-compose, logs d'exemple, parser, chargement Elasticsearch | fait |
 | J2 | `schemas.py`, `tools/logs.py`, `agents/detection.py` | fait |
 | J3 | RAG : ingestion ATT&CK + playbook, `retriever.py` | fait |
-| J4 | `llm.py`, `agents/investigation.py` | à faire |
+| J4 | `llm.py`, `agents/investigation.py` | fait |
 | J5 | graphe LangGraph, `interrupt`, `main.py` | à faire |
 | J6 | host agent en mode simulation, signature HMAC | à faire |
 | J7 | `agents/response.py`, rapport, `make demo` | à faire |
@@ -60,6 +60,7 @@ make seed-success  # brute force suivi d'un login réussi (gravité critique)
 make detect        # agent de détection : affiche les alertes
 make ingest        # remplit la base de connaissances RAG (pgvector)
 make retrieve      # recherche de démonstration dans le RAG
+make investigate   # détection + analyse LLM de chaque alerte (1 à 3 min)
 make test          # pytest
 ```
 
@@ -67,7 +68,7 @@ Lancer un seul test : `.venv/bin/python -m pytest tests/test_xxx.py -q`
 
 ## Stack
 
-Python 3.12+, LangGraph, GPT par API (OpenAI), Pydantic v2, Elasticsearch 8 (client `elasticsearch>=8,<9`), PostgreSQL 16 + pgvector, embeddings `nomic-embed-text` via Ollama, FastAPI (host agent), pytest. Machine de dev : portable 16 Go de RAM sans GPU → pas de LLM local pendant le développement.
+Python 3.12+, LangGraph, LLM local `qwen3:8b` via Ollama (sortie structurée par schéma JSON), Pydantic v2, Elasticsearch 8 (client `elasticsearch>=8,<9`), PostgreSQL 16 + pgvector, embeddings `nomic-embed-text` via Ollama, FastAPI (host agent), pytest. Machine de dev : portable 16 Go de RAM sans GPU → une analyse LLM prend 1 à 3 min (CPU seul).
 
 ## Conventions
 

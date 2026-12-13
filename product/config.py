@@ -21,6 +21,6 @@ POSTGRES_URL = os.getenv("POSTGRES_URL")
 RAG_TOP_K = int(os.getenv("RAG_TOP_K", "3"))
 
 # LLM local via Ollama (même serveur que les embeddings : OLLAMA_URL)
-LLM_MODEL=os.getenv("LLM_MODEL","qwen3:8b")
-LLM_TIMEOUT_SECONDS=int(os.getenv("LLM_TIMEOUT_SECONDS"),"600")
+LLM_MODEL = os.getenv("LLM_MODEL", "qwen3:8b")
+LLM_TIMEOUT_SECONDS = int(os.getenv("LLM_TIMEOUT_SECONDS", "600"))
 LLM_MAX_TOKENS = int(os.getenv("LLM_MAX_TOKENS", "600"))
