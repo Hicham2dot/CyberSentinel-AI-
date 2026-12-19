@@ -53,3 +53,15 @@ class ProposedAction(BaseModel):
     ip: str
     host_name: str
     reason: str
+
+class Incident(BaseModel):
+    """Dossier complet d'un incident"""
+
+    incident_id:str
+    created_at:datetime
+    alert:Alert
+    analysis:Analysis
+    proposed_action:ProposedAction
+    decision: Literal["approved", "rejected"]
+    # Réponse du host agent ; None si l'analyste a refusé (aucun ordre envoyé)
+    action_result: dict | None = None

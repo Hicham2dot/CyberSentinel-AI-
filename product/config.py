@@ -24,6 +24,11 @@ RAG_TOP_K = int(os.getenv("RAG_TOP_K", "3"))
 LLM_MODEL = os.getenv("LLM_MODEL", "qwen3:8b")
 LLM_TIMEOUT_SECONDS = int(os.getenv("LLM_TIMEOUT_SECONDS", "600"))
 LLM_MAX_TOKENS = int(os.getenv("LLM_MAX_TOKENS", "600"))
+
 # Host agent : secret partagé pour signer les ordres (HMAC) et fichier des machines
 HOST_AGENT_SECRET = os.getenv("HOST_AGENT_SECRET", "")
 HOSTS_FILE = os.getenv("HOSTS_FILE", "hosts.yml")
+
+
+# Dossier où sont écrits les rapports d'incident
+REPORTS_DIR = os.getenv("REPORTS_DIR", "reports")

@@ -1,15 +1,17 @@
 """État partagé du graphe : les données qui passent d'un nœud à l'autre."""
 
-from typing import Literal,TypedDict
-from product.schemas import Alert,ProposedAction,Analysis
+from typing import Literal, TypedDict
 
-class IncidentState(TypedDict,total=False):
-    """un état = un incident.total=False:les champs se remplissent au fil des noeuds"""
+from product.schemas import Alert, Analysis, ProposedAction
 
 
-    alert:Alert
-    analysis:Analysis
+class IncidentState(TypedDict, total=False):
+    """Un état = un incident. total=False : les champs se remplissent au fil des nœuds."""
+
+    incident_id: str
+    alert: Alert
+    analysis: Analysis
     proposed_action: ProposedAction
-    decision:Literal["approved","rejected"]
-
-
+    decision: Literal["approved", "rejected"]
+    action_result: dict
+    report_path: str

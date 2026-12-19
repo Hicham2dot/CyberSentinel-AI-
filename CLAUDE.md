@@ -6,7 +6,7 @@ Plateforme multi-agents (SOC assisté) : détecte, analyse et répond aux incide
 
 ## État actuel
 
-- Étape en cours : **J7 — agent de réponse, rapport d'incident, `make demo`** (mettre à jour cette ligne à chaque étape)
+- Étape en cours : **J8–J9 — labo VMs, Filebeat, host agent réel, test de bout en bout** (mettre à jour cette ligne à chaque étape)
 - MVP : brute force SSH détecté → expliqué avec le RAG → bloqué après validation humaine
 - Méthode : plateforme développée sur des **logs d'exemple** + host agent en **mode simulation**. Les VMs (Vagrant) ne viennent qu'à la fin (J8–J9) pour le test réel.
 
@@ -18,7 +18,7 @@ Plateforme multi-agents (SOC assisté) : détecte, analyse et répond aux incide
 | J4 | `llm.py`, `agents/investigation.py` | fait |
 | J5 | graphe LangGraph, `interrupt`, `main.py` | fait |
 | J6 | host agent en mode simulation, signature HMAC | fait |
-| J7 | `agents/response.py`, rapport, `make demo` | à faire |
+| J7 | `agents/response.py`, rapport, `make demo` | fait |
 | J8–J9 | labo VMs, Filebeat, host agent réel, test de bout en bout | à faire |
 | J10 | README, mesures, vidéo | à faire |
 
@@ -64,6 +64,7 @@ make investigate   # détection + analyse LLM de chaque alerte (1 à 3 min)
 make run           # traite chaque alerte et demande la validation humaine
 make agent         # lance le host agent (simulation) sur 127.0.0.1:8700
 make demo-agent    # envoie 1 ordre valide + 3 ordres piégés au host agent
+make demo          # seed + run : démo complète (make agent dans un autre terminal)
 make test          # pytest
 ```
 

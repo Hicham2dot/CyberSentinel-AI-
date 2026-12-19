@@ -1,18 +1,36 @@
 # Raccourcis CyberSentinel AI
 PY := .venv/bin/python
 
-.PHONY: help install up down status seed seed-normal seed-success detect test clean ingest retrieve investigate run agent demo-agent
+.PHONY: help install up down status seed seed-normal seed-success detect test clean ingest retrieve investigate run agent demo-agent demo
 
 
 help:
-	@echo "make install       Crée l'environnement Python et installe les dépendances"
-	@echo "make up            Démarre Elasticsearch, PostgreSQL + pgvector et Ollama"
-	@echo "make status        Vérifie que les services répondent"
-	@echo "make seed          Charge le brute force d'exemple dans Elasticsearch (vide l'index avant)"
-	@echo "make seed-normal   Charge le trafic normal d'exemple (vide l'index avant)"
-	@echo "make seed-success  Charge le brute force suivi d'un login réussi (vide l'index avant)"
-	@echo "make test          Lance les tests"
-	@echo "make down          Arrête les services"
+	@echo "== Installation et services =="
+	@echo "make install       Crée le venv .venv et installe les dépendances (une fois, puis après chaque nouvelle dépendance)"
+	@echo "make up            Démarre les conteneurs Elasticsearch et PostgreSQL + pgvector (début de session)"
+	@echo "make status        Vérifie qu'Elasticsearch, PostgreSQL et Ollama répondent"
+	@echo "make down          Arrête les conteneurs (les données sont gardées)"
+	@echo "make clean         Arrête les conteneurs ET supprime leurs données (refaire seed + ingest ensuite)"
+	@echo ""
+	@echo "== Logs d'exemple (l'index est vidé avant chaque chargement) =="
+	@echo "make seed          Brute force SSH            -> make detect : 1 alerte high"
+	@echo "make seed-normal   Trafic normal              -> make detect : aucune alerte"
+	@echo "make seed-success  Brute force + login réussi -> make detect : 1 alerte critical"
+	@echo ""
+	@echo "== Étapes du produit =="
+	@echo "make detect        J2 : agent de détection, affiche les alertes (sans LLM)"
+	@echo "make ingest        J3 : remplit la base RAG (ATT&CK + playbook), une fois ou après make clean"
+	@echo "make retrieve      J3 : recherche de démonstration dans le RAG"
+	@echo "make investigate   J4 : détection + analyse LLM de chaque alerte (1 à 3 min, sans validation)"
+	@echo "make run           J5-J7 : produit complet sur les logs chargés (analyse, oui/non, blocage, rapport)"
+	@echo ""
+	@echo "== Host agent (J6) =="
+	@echo "make agent         Lance le host agent en simulation sur 127.0.0.1:8700 (terminal séparé, reste ouvert)"
+	@echo "make demo-agent    Envoie 1 ordre valide + 3 ordres piégés au host agent (make agent d'abord)"
+	@echo ""
+	@echo "== Démo et tests =="
+	@echo "make demo          J7 : make seed puis make run (make up et make agent d'abord)"
+	@echo "make test          Lance tous les tests (sans Docker, sans LLM, sans réseau)"
 
 install:
 	python3 -m venv .venv
@@ -58,6 +76,11 @@ agent:
 
 demo-agent:
 	$(PY) -m scripts.demo_host_agent
+
+# Démo complète J7 : lancer d'abord « make agent » dans un autre terminal
+demo:
+	$(PY) scripts/seed_logs.py samples/logs/auth_bruteforce.log --reset
+	$(PY) -m product.main
 
 test:
 	$(PY) -m pytest -q
