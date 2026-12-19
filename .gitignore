@@ -11,3 +11,6 @@ __pycache__/
 # Rapports générés (on garde le dossier grâce à .gitkeep)
 reports/*
 !reports/.gitkeep
+
+# Machines du labo (copie locale de hosts.example.yml)
+hosts.yml

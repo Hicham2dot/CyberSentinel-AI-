@@ -1,7 +1,7 @@
 # Raccourcis CyberSentinel AI
 PY := .venv/bin/python
 
-.PHONY: help install up down status seed seed-normal seed-success detect test clean ingest retrieve investigate run
+.PHONY: help install up down status seed seed-normal seed-success detect test clean ingest retrieve investigate run agent demo-agent
 
 
 help:
@@ -52,6 +52,12 @@ investigate:
 
 run:
 	$(PY) -m product.main
+
+agent:
+	.venv/bin/uvicorn host_agent:app --app-dir host-agent --host 127.0.0.1 --port 8700
+
+demo-agent:
+	$(PY) -m scripts.demo_host_agent
 
 test:
 	$(PY) -m pytest -q
