@@ -1,10 +1,10 @@
 # Machines surveillées par CyberSentinel. Copier en hosts.yml.
-# En développement, le host agent tourne en local en mode simulation.
-# Le jour du test sur VMs, il suffit de remplacer l'URL par celle de la VM : le code ne change pas.
+# En développement : host agent local en simulation (make agent).
+# Avec le labo (J9) : URL de la VM victime, où le host agent tourne en mode real.
 hosts:
   - name: victim-linux
-    ip: 192.168.56.10
-    responder_url: http://127.0.0.1:8700      # puis http://192.168.56.10:8700 avec les VMs
-    mode: simulation                           # puis : real
+    ip: 192.168.56.104
+    responder_url: http://192.168.56.104:8700   # en développement : http://127.0.0.1:8700
+    mode: real                                  # en développement : simulation
     log_sources:
       - auth

@@ -6,7 +6,7 @@ Plateforme multi-agents (SOC assisté) : détecte, analyse et répond aux incide
 
 ## État actuel
 
-- Étape en cours : **J9 — host agent réel sur la VM, test de bout en bout** (J8 fait : VMs, Filebeat, pipeline) (mettre à jour cette ligne à chaque étape)
+- Étape en cours : **J10 — README, mesures, vidéo** (mettre à jour cette ligne à chaque étape)
 - MVP : brute force SSH détecté → expliqué avec le RAG → bloqué après validation humaine
 - Méthode : plateforme développée sur des **logs d'exemple** + host agent en **mode simulation**. Les VMs (Vagrant) ne viennent qu'à la fin (J8–J9) pour le test réel.
 
@@ -20,7 +20,7 @@ Plateforme multi-agents (SOC assisté) : détecte, analyse et répond aux incide
 | J6 | host agent en mode simulation, signature HMAC | fait |
 | J7 | `agents/response.py`, rapport, `make demo` | fait |
 | J8 | labo VMs (Kali 192.168.56.103, victime 192.168.56.104), Filebeat, pipeline `make pipeline` | fait |
-| J9 | host agent réel, test de bout en bout | à faire |
+| J9 | host agent réel (systemd sur la VM), test de bout en bout | fait |
 | J10 | README, mesures, vidéo | à faire |
 
 ## Où chercher quoi
@@ -36,7 +36,8 @@ Plateforme multi-agents (SOC assisté) : détecte, analyse et répond aux incide
 | Graphe et état partagé | `product/graph/{state,workflow}.py` |
 | RAG | `product/rag/{ingest,retriever}.py`, documents dans `product/rag/knowledge/` |
 | Appel du host agent (signature) | `product/tools/host_client.py` |
-| Host agent (côté machine surveillée) | `host-agent/` |
+| Host agent (côté machine surveillée) | `host-agent/`, installation sur la VM : `lab/host-agent/` |
+| Labo VMs : IP, préparation, démo réelle, dépannage | `docs/lab.md` |
 | Configuration | `product/config.py`, `.env.example`, `hosts.example.yml` |
 | Chargement des logs d'exemple | `scripts/seed_logs.py` |
 | Commandes | `Makefile` |

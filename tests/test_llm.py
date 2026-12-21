@@ -1,5 +1,7 @@
 import json
 
+import pytest
+
 from product import llm
 from product.schemas import LLMAnalysis
 
@@ -47,3 +49,13 @@ def test_ask_structured_returns_pydantic_object(monkeypatch):
     assert sent["body"]["think"] is False
     # Le LLM ne voit pas les champs calculés par notre code
     assert "compromise_likely" not in sent["body"]["format"]["properties"]
+
+def test_ask_structured_cut_answer_gives_clear_error(monkeypatch):
+    """Si le LLM atteint LLM_MAX_TOKENS, on refuse la réponse incomplète avec un message clair."""
+
+    def fake_urlopen(request, timeout):
+        return FakeResponse({"message": {"content": '{"summary": "Brute'}, "done_reason": "length"})
+
+    monkeypatch.setattr(llm.urllib.request, "urlopen", fake_urlopen)
+    with pytest.raises(RuntimeError, match="coupée"):
+        llm.ask_structured("system", "user", LLMAnalysis)

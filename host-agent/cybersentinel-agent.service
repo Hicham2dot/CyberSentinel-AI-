@@ -1,0 +1,16 @@
+# Service systemd du host agent sur la VM victim-linux.
+# root est nécessaire pour iptables. Écoute uniquement sur l'adresse du réseau privé du labo.
+[Unit]
+Description=CyberSentinel host agent (block_ip)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+WorkingDirectory=/opt/cybersentinel-agent
+# Secret, IP protégées et mode : fichier lisible par root seulement (jamais dans git)
+EnvironmentFile=/etc/cybersentinel/agent.env
+ExecStart=/opt/cybersentinel-agent/venv/bin/uvicorn host_agent:app --host 192.168.56.104 --port 8700
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

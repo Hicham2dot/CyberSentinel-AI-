@@ -40,4 +40,10 @@ def ask_structured(system_prompt: str, user_prompt: str, output_model: type[Base
     with urllib.request.urlopen(request,timeout=config.LLM_TIMEOUT_SECONDS)as response:
         result=json.loads(response.read())
 
+    # Réponse coupée faute de tokens : le JSON serait incomplet, on donne une erreur claire
+    if result.get("done_reason") == "length":
+        raise RuntimeError(
+            f"Réponse du LLM coupée après {config.LLM_MAX_TOKENS} tokens (LLM_MAX_TOKENS) : analyse incomplète"
+        )
+
     return output_model.model_validate_json(result["message"]["content"])

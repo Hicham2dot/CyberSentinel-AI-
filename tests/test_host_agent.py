@@ -1,6 +1,7 @@
 """Tests J6 : signature côté produit et vérifications côté host agent (sans réseau)."""
 
 from datetime import datetime, timezone
+import subprocess
 
 import pytest
 from fastapi.testclient import TestClient
@@ -141,3 +142,77 @@ def test_missing_field_is_refused(client):
     del order["signature"]
     response = client.post("/actions", json=order)
     assert response.status_code == 422
+
+
+
+# --- J9 : mode real (subprocess.run est remplacé : aucun iptables n'est lancé pendant les tests) ---
+
+class FakeRun:
+    """Enregistre les commandes au lieu de les exécuter."""
+
+    def __init__(self, check_returncode=1, fail=False):
+        self.calls = []
+        self.check_returncode = check_returncode  # 1 = règle absente, 0 = déjà présente
+        self.fail = fail
+
+    def __call__(self, command, **options):
+        assert "shell" not in options  # jamais shell=True
+        self.calls.append(command)
+        if command[1] == "-C":
+            return subprocess.CompletedProcess(command, self.check_returncode)
+        if self.fail:
+            raise subprocess.CalledProcessError(1, command)
+        return subprocess.CompletedProcess(command, 0)
+
+
+@pytest.fixture
+def real_client(client, monkeypatch):
+    fake_run = FakeRun()
+    monkeypatch.setattr(host_agent, "MODE", "real")
+    monkeypatch.setattr(host_agent.subprocess, "run", fake_run)
+    return client, fake_run
+
+
+def test_real_mode_runs_exact_iptables_command(real_client):
+    client, fake_run = real_client
+    response = client.post("/actions", json=build_order("192.168.56.103", "INC-0001", SECRET))
+    assert response.status_code == 200
+    assert response.json()["mode"] == "real"
+    assert fake_run.calls == [
+        ["iptables", "-C", "INPUT", "-s", "192.168.56.103", "-j", "DROP"],
+        ["iptables", "-I", "INPUT", "-s", "192.168.56.103", "-j", "DROP"],
+    ]
+
+
+def test_real_mode_does_not_add_rule_twice(real_client):
+    client, fake_run = real_client
+    fake_run.check_returncode = 0  # la règle existe déjà
+    response = client.post("/actions", json=build_order("192.168.56.103", "INC-0001", SECRET))
+    assert response.status_code == 200
+    assert len(fake_run.calls) == 1  # seulement la vérification -C
+
+
+def test_real_mode_iptables_failure(real_client):
+    client, fake_run = real_client
+    fake_run.fail = True
+    response = client.post("/actions", json=build_order("192.168.56.103", "INC-0001", SECRET))
+    assert response.status_code == 500
+    assert response.json()["detail"] == "échec de iptables"
+
+
+def test_real_mode_refused_order_runs_nothing(real_client):
+    client, fake_run = real_client
+    order = build_order("192.168.56.103", "INC-0001", SECRET)
+    order["ip"] = "192.168.56.1"
+    client.post("/actions", json=order)
+    assert fake_run.calls == []
+
+
+@pytest.mark.parametrize("mode", ["simulation", "REAL", ""])
+def test_only_exact_real_executes(client, monkeypatch, mode):
+    fake_run = FakeRun()
+    monkeypatch.setattr(host_agent, "MODE", mode)
+    monkeypatch.setattr(host_agent.subprocess, "run", fake_run)
+    response = client.post("/actions", json=build_order("192.168.56.103", "INC-0001", SECRET))
+    assert response.json()["mode"] == "simulation"
+    assert fake_run.calls == []
