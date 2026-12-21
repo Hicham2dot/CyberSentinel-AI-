@@ -6,27 +6,31 @@ Plateforme multi-agents (SOC assisté) : détecte, analyse et répond aux incide
 
 ## État actuel
 
+- Version : V1 (MVP) terminée. V2 en cours.
 - Étape en cours : **J10 — README, mesures, vidéo** (mettre à jour cette ligne à chaque étape)
-- MVP : brute force SSH détecté → expliqué avec le RAG → bloqué après validation humaine
-- Méthode : plateforme développée sur des **logs d'exemple** + host agent en **mode simulation**. Les VMs (Vagrant) ne viennent qu'à la fin (J8–J9) pour le test réel.
+- Règle V2 : chaque étape garde `make test` vert et ne casse pas la démo V1. Les contrats de `docs/contracts.md` s'étendent, ils ne changent pas.
 
 | Étape | Contenu | Statut |
 | --- | --- | --- |
-| J1 | docker-compose, logs d'exemple, parser, chargement Elasticsearch | fait |
-| J2 | `schemas.py`, `tools/logs.py`, `agents/detection.py` | fait |
-| J3 | RAG : ingestion ATT&CK + playbook, `retriever.py` | fait |
-| J4 | `llm.py`, `agents/investigation.py` | fait |
-| J5 | graphe LangGraph, `interrupt`, `main.py` | fait |
-| J6 | host agent en mode simulation, signature HMAC | fait |
-| J7 | `agents/response.py`, rapport, `make demo` | fait |
-| J8 | labo VMs (Kali 192.168.56.103, victime 192.168.56.104), Filebeat, pipeline `make pipeline` | fait |
-| J9 | host agent réel (systemd sur la VM), test de bout en bout | fait |
-| J10 | README, mesures, vidéo | à faire |
+| J1–J9 | MVP : détection SSH, RAG, Investigation, graphe, host agent, Response, VMs | fait |
+| J10 | README, mesures, vidéo, tag v0.1-mvp | à faire |
+| J11 | Threat Intelligence Agent : `tools/threat_intel.py`, `agents/threat_intel.py`, cache PostgreSQL, sans LLM | à faire |
+| J12 | Decision Agent : `agents/decision.py`, grille de gravité, actions fermées (block_ip, monitor, close_false_positive, escalate) | à faire |
+| J13 | Graphe à 5 agents avec routage conditionnel, schéma Mermaid | à faire |
+| J14 | Serveur MCP (FastMCP), outils en lecture seule, agents via client MCP | à faire |
+| J15 | RAG : CVE (NVD) + mémoire des incidents (récidive) | à faire |
+| J16 | PostgreSQL des incidents, checkpointer LangGraph, API FastAPI | à faire |
+| J17 | Dashboard Streamlit, validation par bouton | à faire |
+| J18 | Évaluation : 30 scénarios, `make eval`, comparaison de modèles, injection de prompt | à faire |
+| J19 | Isolation Forest (scikit-learn) en complément de la règle | à faire |
+| J20 | Injection SQL : VM DVWA, logs web, T1190 | à faire |
+| J21 | Docker complet, README v2, vidéo v2, tag v1.0 | à faire |
 
 ## Où chercher quoi
 
 | Besoin | Fichier(s) |
 | --- | --- |
+| Plan V2 détaillé (critères « Terminé quand », calendrier, points d'attention) | `docs/plan_v2.md` |
 | Format des logs et de l'ordre `block_ip` | `docs/contracts.md` — **source de vérité, ne pas modifier sans demande explicite** |
 | Vue d'ensemble : rôle de chaque fichier et interactions | `docs/architecture.md` |
 | Normalisation des lignes sshd | `product/tools/log_parser.py` |
