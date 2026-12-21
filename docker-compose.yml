@@ -11,6 +11,8 @@ services:
       - ES_JAVA_OPTS=-Xms1g -Xmx1g
     ports:
       - "127.0.0.1:9200:9200"
+      # Réseau privé du labo (vboxnet0) : pour que Filebeat sur la VM victime l'atteigne. Jamais 0.0.0.0.
+      - "192.168.56.1:9200:9200"
     volumes:
       - es-data:/usr/share/elasticsearch/data
     healthcheck:

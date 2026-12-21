@@ -1,7 +1,7 @@
 # Raccourcis CyberSentinel AI
 PY := .venv/bin/python
 
-.PHONY: help install up down status seed seed-normal seed-success detect test clean ingest retrieve investigate run agent demo-agent demo
+.PHONY: help install up down status seed seed-normal seed-success detect test clean ingest retrieve investigate run agent demo-agent demo pipeline
 
 
 help:
@@ -30,6 +30,7 @@ help:
 	@echo ""
 	@echo "== Démo et tests =="
 	@echo "make demo          J7 : make seed puis make run (make up et make agent d'abord)"
+	@echo "make pipeline      J8 : installe le pipeline Elasticsearch pour les vrais logs (Filebeat)"
 	@echo "make test          Lance tous les tests (sans Docker, sans LLM, sans réseau)"
 
 install:
@@ -81,6 +82,10 @@ demo-agent:
 demo:
 	$(PY) scripts/seed_logs.py samples/logs/auth_bruteforce.log --reset
 	$(PY) -m product.main
+
+# J8 : pipeline Elasticsearch + modèle d'index pour les vrais logs (Filebeat)
+pipeline:
+	$(PY) -m scripts.install_pipeline
 
 test:
 	$(PY) -m pytest -q

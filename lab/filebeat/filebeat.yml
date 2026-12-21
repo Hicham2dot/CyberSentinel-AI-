@@ -1,0 +1,19 @@
+# Filebeat sur la VM victim-linux : envoie les lignes de auth.log à Elasticsearch (machine hôte).
+# À copier dans /etc/filebeat/filebeat.yml sur la VM.
+
+filebeat.inputs:
+  - type: filestream
+    id: auth-log
+    paths:
+      - /var/log/auth.log
+
+# Elasticsearch tourne sur le portable, joignable depuis le réseau privé du labo
+output.elasticsearch:
+  hosts: ["http://192.168.56.1:9200"]
+  index: "cybersentinel-auth"
+  # Le pipeline transforme chaque ligne au format du contrat n°1 (make pipeline sur le portable)
+  pipeline: "cybersentinel-auth"
+
+# On utilise notre propre index et notre propre modèle : on désactive ceux de Filebeat
+setup.ilm.enabled: false
+setup.template.enabled: false

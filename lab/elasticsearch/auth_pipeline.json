@@ -1,0 +1,47 @@
+{
+  "description": "CyberSentinel : ligne sshd de /var/log/auth.log (envoyée par Filebeat) -> format du contrat n°1",
+  "processors": [
+    {
+      "grok": {
+        "field": "message",
+        "patterns": ["^%{TIMESTAMP_ISO8601:tmp_time} %{NOTSPACE:tmp_host} (?:sshd|sshd-session)\\[%{NUMBER:tmp_pid:int}\\]: %{GREEDYDATA:tmp_text}$"],
+        "description": "garde seulement les lignes de sshd (OpenSSH 10 écrit sshd-session)",
+        "on_failure": [{ "drop": {} }]
+      }
+    },
+    {
+      "grok": {
+        "field": "tmp_text",
+        "patterns": [
+          "^Failed password for (?<tmp_invalid>invalid user )?%{NOTSPACE:tmp_user} from %{IP:tmp_ip} port %{NUMBER:tmp_port:int}",
+          "^Accepted (?<tmp_method>password|publickey) for %{NOTSPACE:tmp_user} from %{IP:tmp_ip} port %{NUMBER:tmp_port:int}"
+        ],
+        "description": "garde seulement les échecs et les succès de connexion",
+        "on_failure": [{ "drop": {} }]
+      }
+    },
+    { "date": { "field": "tmp_time", "formats": ["ISO8601"], "target_field": "@timestamp", "timezone": "UTC" } },
+
+    { "remove": { "field": ["host", "agent", "ecs", "input", "log", "event", "process", "user", "source"], "ignore_missing": true } },
+
+    { "set": { "field": "host.name", "copy_from": "tmp_host" } },
+    { "set": { "field": "process.name", "value": "sshd" } },
+    { "set": { "field": "process.pid", "copy_from": "tmp_pid" } },
+    { "set": { "field": "event.category", "value": "authentication" } },
+    { "set": { "field": "event.dataset", "value": "auth" } },
+    { "set": { "field": "user.name", "copy_from": "tmp_user" } },
+    { "set": { "field": "source.ip", "copy_from": "tmp_ip" } },
+    { "set": { "field": "source.port", "copy_from": "tmp_port" } },
+    { "set": { "field": "message", "copy_from": "tmp_text" } },
+
+    { "set": { "field": "event.outcome", "value": "failure", "if": "ctx.tmp_method == null" } },
+    { "set": { "field": "user.exists", "value": true, "if": "ctx.tmp_method == null && ctx.tmp_invalid == null" } },
+    { "set": { "field": "user.exists", "value": false, "if": "ctx.tmp_method == null && ctx.tmp_invalid != null" } },
+
+    { "set": { "field": "event.outcome", "value": "success", "if": "ctx.tmp_method != null" } },
+    { "set": { "field": "user.exists", "value": true, "if": "ctx.tmp_method != null" } },
+    { "set": { "field": "auth.method", "copy_from": "tmp_method", "if": "ctx.tmp_method != null" } },
+
+    { "remove": { "field": ["tmp_time", "tmp_host", "tmp_pid", "tmp_text", "tmp_invalid", "tmp_user", "tmp_ip", "tmp_port", "tmp_method"], "ignore_missing": true } }
+  ]
+}
