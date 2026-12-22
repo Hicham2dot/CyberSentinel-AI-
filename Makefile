@@ -1,7 +1,7 @@
 # Raccourcis CyberSentinel AI
 PY := .venv/bin/python
 
-.PHONY: help install up down status seed seed-normal seed-success detect test clean ingest retrieve investigate run agent demo-agent demo pipeline
+.PHONY: help install up down status seed seed-normal seed-success detect test clean ingest retrieve investigate run agent demo-agent demo pipeline seed-public intel
 
 
 help:
@@ -16,6 +16,8 @@ help:
 	@echo "make seed          Brute force SSH            -> make detect : 1 alerte high"
 	@echo "make seed-normal   Trafic normal              -> make detect : aucune alerte"
 	@echo "make seed-success  Brute force + login réussi -> make detect : 1 alerte critical"
+	@echo "make seed-public   Brute force depuis une IP publique (J11)"
+	@echo "make intel         J11 : réputation de l'IP de chaque alerte (VirusTotal, OTX, cache)"
 	@echo ""
 	@echo "== Étapes du produit =="
 	@echo "make detect        J2 : agent de détection, affiche les alertes (sans LLM)"
@@ -95,3 +97,9 @@ down:
 
 clean:
 	docker compose down -v
+
+seed-public:
+	$(PY) scripts/seed_logs.py samples/logs/auth_bruteforce_public.log --reset
+
+intel:
+	$(PY) -m product.agents.threat_intel

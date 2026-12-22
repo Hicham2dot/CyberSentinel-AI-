@@ -32,3 +32,10 @@ HOSTS_FILE = os.getenv("HOSTS_FILE", "hosts.yml")
 
 # Dossier où sont écrits les rapports d'incident
 REPORTS_DIR = os.getenv("REPORTS_DIR", "reports")
+
+# Threat Intelligence (J11)
+VT_API_KEY = os.getenv("VT_API_KEY", "")
+OTX_API_KEY = os.getenv("OTX_API_KEY", "")
+REPUTATION_CACHE_HOURS = int(os.getenv("REPUTATION_CACHE_HOURS", "24"))
+MALICIOUS_MIN_ENGINES = int(os.getenv("MALICIOUS_MIN_ENGINES", "3"))
+INTEL_TIMEOUT_SECONDS = int(os.getenv("INTEL_TIMEOUT_SECONDS", "20"))

@@ -7,14 +7,14 @@ Plateforme multi-agents (SOC assisté) : détecte, analyse et répond aux incide
 ## État actuel
 
 - Version : V1 (MVP) terminée. V2 en cours.
-- Étape en cours : **J10 — README, mesures, vidéo** (mettre à jour cette ligne à chaque étape)
+- Étape en cours : **J12 — Decision Agent** (mettre à jour cette ligne à chaque étape)
 - Règle V2 : chaque étape garde `make test` vert et ne casse pas la démo V1. Les contrats de `docs/contracts.md` s'étendent, ils ne changent pas.
 
 | Étape | Contenu | Statut |
 | --- | --- | --- |
 | J1–J9 | MVP : détection SSH, RAG, Investigation, graphe, host agent, Response, VMs | fait |
-| J10 | README, mesures, vidéo, tag v0.1-mvp | à faire |
-| J11 | Threat Intelligence Agent : `tools/threat_intel.py`, `agents/threat_intel.py`, cache PostgreSQL, sans LLM | à faire |
+| J10 | README, mesures, vidéo, tag v0.1-mvp | fait |
+| J11 | Threat Intelligence Agent : `tools/threat_intel.py`, `agents/threat_intel.py`, cache PostgreSQL, sans LLM | fait |
 | J12 | Decision Agent : `agents/decision.py`, grille de gravité, actions fermées (block_ip, monitor, close_false_positive, escalate) | à faire |
 | J13 | Graphe à 5 agents avec routage conditionnel, schéma Mermaid | à faire |
 | J14 | Serveur MCP (FastMCP), outils en lecture seule, agents via client MCP | à faire |
@@ -72,6 +72,8 @@ make agent         # lance le host agent (simulation) sur 127.0.0.1:8700
 make demo-agent    # envoie 1 ordre valide + 3 ordres piégés au host agent
 make demo          # seed + run : démo complète (make agent dans un autre terminal)
 make pipeline      # pipeline Elasticsearch pour les vrais logs (Filebeat)
+make seed-public   # brute force depuis une IP publique (J11)
+make intel         # réputation de l IP de chaque alerte (VirusTotal, OTX, cache)
 make test          # pytest
 ```
 

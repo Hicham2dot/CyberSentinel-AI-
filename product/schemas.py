@@ -65,3 +65,14 @@ class Incident(BaseModel):
     decision: Literal["approved", "rejected"]
     # Réponse du host agent ; None si l'analyste a refusé (aucun ordre envoyé)
     action_result: dict | None = None
+
+class ThreatReport(BaseModel):
+    """Réputation d'une IP, calculée par règles (sans LLM)."""
+    ip: str
+    verdict: Literal["internal", "malicious", "suspicious", "clean", "unknown"]
+    malicious_engines: int = 0      # moteurs VirusTotal qui signalent l'IP
+    otx_pulses: int = 0             # nombre de rapports OTX qui citent l'IP
+    country: str | None = None
+    sources: list[str] = []         # sources qui ont répondu
+    from_cache: bool = False
+    checked_at: datetime
